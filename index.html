@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transpositor de Cifras</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Merriweather:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="bg-glow bg-glow-left" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-right" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Ferramenta rápida para músicos</p>
+        <h1>Transpositor de Cifras + PDF</h1>
+        <p>
+          Cole sua cifra, escolha a transposição e gere uma nova versão pronta
+          para baixar em PDF.
+        </p>
+      </header>
+
+      <section class="card controls-card">
+        <label for="songTitle" class="label">Repertorio do evento</label>
+        <div class="song-actions">
+          <input id="songTitle" type="text" placeholder="Nome da musica" />
+          <button id="newSong" type="button" class="btn secondary">Nova</button>
+          <button id="saveSong" type="button" class="btn">Salvar musica</button>
+          <button id="deleteSong" type="button" class="btn danger">Remover</button>
+        </div>
+        <ul id="songList" class="song-list" aria-label="Lista de musicas"></ul>
+
+        <label for="targetKey" class="label">Escolha o tom de destino</label>
+        <div class="controls-row">
+          <button id="down" type="button" class="btn secondary">- 1 semitom</button>
+          <select id="targetKey" aria-label="Escolher tom de destino"></select>
+          <button id="up" type="button" class="btn secondary">+ 1 semitom</button>
+        </div>
+        <p id="keyInfo" class="helper-text">Tom original detectado: C</p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-head">
+            <h2>Cifra original</h2>
+            <button id="apply" type="button" class="btn">Aplicar troca</button>
+          </div>
+          <textarea
+            id="inputText"
+            spellcheck="false"
+            placeholder="Exemplo:
+[C]Hoje eu preciso te [G]encontrar
+Pra [Am]te contar um [F]segredo..."
+          ></textarea>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Cifra alterada</h2>
+            <div class="inline-actions">
+              <button id="openPlayMode" type="button" class="btn secondary">Abrir tela para tocar</button>
+              <button id="downloadPdf" type="button" class="btn accent">Baixar PDF</button>
+            </div>
+          </div>
+          <pre id="outputText" aria-live="polite"></pre>
+        </article>
+      </section>
+    </main>
+
+    <section id="playOverlay" class="play-overlay" aria-hidden="true">
+      <div class="play-topbar">
+        <div>
+          <p id="playSongTitle" class="play-title">Musica</p>
+          <p id="playSongKey" class="play-key">Tom: C</p>
+        </div>
+        <button id="closePlayMode" type="button" class="btn">Fechar</button>
+      </div>
+      <div class="play-controls">
+        <button id="toggleAutoScroll" type="button" class="btn accent">Iniciar rolagem</button>
+        <button id="toggleVoiceFollow" type="button" class="btn secondary">Seguir canto (beta)</button>
+        <div class="speed-controls">
+          <label for="scrollSpeed" class="label">Velocidade</label>
+          <button id="slowerScroll" type="button" class="btn secondary">-</button>
+          <input id="scrollSpeed" type="range" min="20" max="240" step="5" value="60" />
+          <button id="fasterScroll" type="button" class="btn secondary">+</button>
+          <span id="scrollSpeedValue" class="helper-text">60 px/s</span>
+        </div>
+      </div>
+      <p id="voiceFollowStatus" class="helper-text">Seguir canto desativado.</p>
+      <p class="helper-text">Atalhos no modo tocar: Espaco inicia/pausa, seta para cima/baixo ajusta velocidade, seta esquerda/direita rola manual.</p>
+      <pre id="playContent" class="play-content"></pre>
+    </section>
+  </body>
+</html>
